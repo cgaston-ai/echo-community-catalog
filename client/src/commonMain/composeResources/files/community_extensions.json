@@ -1,0 +1,302 @@
+{
+  "sourceDescription": "Metadata collected from an available GitHub repository JSON catalog supplied by the user.",
+  "extensions": [
+    {
+      "id": "anidb",
+      "type": "music",
+      "name": "AniDB",
+      "subtitle": "Stream anime from AniDB on Echo",
+      "iconUrl": "https://anilab2.amdapi.click/images/fav-512.png",
+      "url": "https://anilab2.amdapi.click",
+      "updateUrl": "https://api.github.com/repos/itsmechinmoy/echo-anidb/releases/latest"
+    },
+    {
+      "id": "anikoto",
+      "type": "music",
+      "name": "Anikoto",
+      "subtitle": "Stream anime from Anikoto on Echo",
+      "iconUrl": "https://anikototv.to/favicon.ico",
+      "url": "https://anikototv.to",
+      "updateUrl": "https://api.github.com/repos/itsmechinmoy/echo-anikoto/releases/latest"
+    },
+    {
+      "id": "applemusic_lyrics",
+      "type": "lyrics",
+      "name": "Apple Music (Lyrics)",
+      "subtitle": "Apple Music lyrics for Echo",
+      "iconUrl": "https://music.apple.com/assets/favicon/favicon-180.png",
+      "url": "https://music.apple.com",
+      "updateUrl": "https://api.github.com/repos/ancientcatz/echo-apple-music-extension/releases/latest"
+    },
+    {
+      "id": "artistgrid",
+      "type": "music",
+      "name": "ArtistGrid",
+      "subtitle": "ArtistGrid Extension for Echo.",
+      "iconUrl": "https://files.catbox.moe/bhzgod.png",
+      "url": "https://artistgrid.cx",
+      "updateUrl": "https://api.github.com/repos/kadirmetin/echo-artistgrid-extension/releases/latest"
+    },
+    {
+      "id": "asmrone",
+      "type": "music",
+      "name": "AsmrOne",
+      "subtitle": "Play ASMR from AsmrOne on Echo",
+      "iconUrl": "https://i.imgur.com/CXQJEvA.png",
+      "url": "https://asmr.one",
+      "updateUrl": "https://api.github.com/repos/rebelonion/echo-asmr-one/releases/latest"
+    },
+    {
+      "id": "better_lyrics",
+      "type": "lyrics",
+      "name": "Better Lyrics",
+      "subtitle": "View synchronized lyrics with Better Lyrics on Echo",
+      "iconUrl": "https://raw.githubusercontent.com/saizenasato/echo-betterlyrics-extension/main/assets/icon.png",
+      "url": "https://github.com/saizenasato/echo-betterlyrics-extension",
+      "updateUrl": "https://api.github.com/repos/saizenasato/echo-betterlyrics-extension/releases/latest"
+    },
+    {
+      "id": "bilibili",
+      "type": "music",
+      "name": "Bilibili",
+      "subtitle": "Bilibili Music & Video Audio Extension for Echo.",
+      "iconUrl": "https://i0.hdslb.com/bfs/static/jinkela/long/images/favicon.ico",
+      "url": "https://github.com/itsmechinmoy/echo-bilibili-extension",
+      "updateUrl": "https://api.github.com/repos/itsmechinmoy/echo-bilibili-extension/releases/latest"
+    },
+    {
+      "id": "echo_combine",
+      "type": "music",
+      "name": "Combine Extension",
+      "subtitle": "Combine metadata and audio from multiple extensions on Echo",
+      "iconUrl": "https://files.catbox.moe/li52rq.jpg",
+      "url": "https://github.com/dutixlf/echo-combine-extension",
+      "updateUrl": "https://api.github.com/repos/dutixlf/echo-combine-extension/releases/latest"
+    },
+    {
+      "id": "deezer",
+      "type": "music",
+      "name": "Deezer",
+      "subtitle": "Play music from Deezer on Echo",
+      "iconUrl": "https://e-cdn-files.dzcdn.net/cache/images/common/favicon/favicon-240x240.bb3a6a29ad16a77f10cb.png",
+      "url": "https://www.deezer.com",
+      "updateUrl": "https://api.github.com/repos/LuftVerbot/echo-deezer-extension/releases/latest"
+    },
+    {
+      "id": "discordrpc",
+      "type": "tracker",
+      "name": "Discord RPC",
+      "subtitle": "Show the music you're listening to on Discord",
+      "iconUrl": "https://yt3.googleusercontent.com/ytc/AIdro_lBFnWS0XsOc_PbUCpWpTTUtcUa3CJNO8oXqrjnc9IA_A4=s176-c-k-c0x00ffffff-no-rj-mo",
+      "url": "https://discord.com",
+      "updateUrl": "https://api.github.com/repos/brahmkshatriya/echo-discord/releases/latest"
+    },
+    {
+      "id": "echodown",
+      "type": "misc",
+      "name": "Downloader",
+      "subtitle": "Download your music with Echo",
+      "iconUrl": "https://cdn-images.dzcdn.net/images/cover/00e78b6d932527f79d2df3f4f694510b/264x264-000000-80-0-0.jpg",
+      "url": "https://github.com/LuftVerbot/echo-echodown-extension",
+      "updateUrl": "https://api.github.com/repos/LuftVerbot/echo-echodown-extension/releases/latest"
+    },
+    {
+      "id": "filen_ext",
+      "type": "music",
+      "name": "Filen",
+      "subtitle": "Play music from Filen Cloud Storage on Echo",
+      "iconUrl": "https://raw.githubusercontent.com/FilenCloudDienste/filen-ts/main/packages/filen-mobile/src/assets/images/icon-light.png",
+      "url": "https://github.com/Gheovgos/Filen-Echo-Extension",
+      "updateUrl": "https://api.github.com/repos/Gheovgos/Filen-Echo-Extension/releases/latest"
+    },
+    {
+      "id": "genius_lyrics",
+      "type": "lyrics",
+      "name": "Genius",
+      "subtitle": "View lyrics with Genius on Echo",
+      "iconUrl": "https://play-lh.googleusercontent.com/e6-dZlTM-gJ2sFxFFs3X15O84HEv6jc9PQGgHtVTn7FP6lUXeEAkDl9v4RfVOwbSuQ=w480-h960-rw",
+      "url": "https://genius.com",
+      "updateUrl": "https://api.github.com/repos/shub39/echo-genius-extension/releases/latest"
+    },
+    {
+      "id": "GoogleDrive_extension",
+      "type": "music",
+      "name": "Google Drive",
+      "subtitle": "Play music from Google Drive on Echo",
+      "iconUrl": "https://img.freepik.com/premium-vector/google-drive-logo-icon_1273375-833.jpg",
+      "url": "https://drive.google.com",
+      "updateUrl": "https://api.github.com/repos/Abhishek890/Echo-GoogleDrive/releases/latest"
+    },
+    {
+      "id": "Groove_music",
+      "type": "music",
+      "name": "Groove Music",
+      "subtitle": "Play music from PagalWorld on Echo",
+      "iconUrl": "https://iili.io/Kk87QcB.png",
+      "url": "https://www.pagalworld.com.co",
+      "updateUrl": "https://api.github.com/repos/Abhishek890/Groove-Extension/releases/latest"
+    },
+    {
+      "id": "iheartradio",
+      "type": "music",
+      "name": "iHeartRadio",
+      "subtitle": "Play music from iHeartRadio on Echo",
+      "iconUrl": "https://files.catbox.moe/52dxag.jpg",
+      "url": "https://www.iheart.com",
+      "updateUrl": "https://api.github.com/repos/m-tki/echo-iheart-extension/releases/latest"
+    },
+    {
+      "id": "iptv_org",
+      "type": "music",
+      "name": "IPTV-org",
+      "subtitle": "Watch IPTV streams from IPTV-org on Echo",
+      "iconUrl": "https://avatars.githubusercontent.com/u/55937028",
+      "url": "https://iptv-org.github.io/iptv",
+      "updateUrl": "https://api.github.com/repos/m-tki/echo-iptv-extension/releases/latest"
+    },
+    {
+      "id": "echo-jellyfin",
+      "type": "music",
+      "name": "Jellyfin",
+      "subtitle": "Stream music from your Jellyfin server on Echo",
+      "iconUrl": "https://i.imgur.com/VFPYs2e.png",
+      "url": "https://jellyfin.org",
+      "updateUrl": "https://gitlab.com/api/v4/projects/Secozzi%2Fecho-jellyfin-extension/releases/permalink/latest"
+    },
+    {
+      "id": "khinsider",
+      "type": "music",
+      "name": "Khinsider",
+      "subtitle": "Play music from Khinsider on Echo",
+      "iconUrl": "https://github.com/zippatias/echo-khinsider-extension/blob/main/icon.png?raw=true",
+      "url": "zippatias/echo-khinsider-extension",
+      "updateUrl": "https://api.github.com/repos/zippatias/echo-khinsider-extension/releases/latest"
+    },
+    {
+      "id": "kisskh",
+      "type": "music",
+      "name": "KissKH",
+      "subtitle": "Stream Anime, TV Shows & Movies from KissKH on Echo",
+      "iconUrl": "https://kisskh.ovh/favicon.ico",
+      "url": "https://kisskh.ovh/",
+      "updateUrl": "https://api.github.com/repos/itsmechinmoy/echo-kisskh/releases/latest"
+    },
+    {
+      "id": "kugou_lyrics",
+      "type": "lyrics",
+      "name": "Kugou",
+      "subtitle": "View lyrics with Kugou on Echo",
+      "iconUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/KuGou_app_icon.png",
+      "url": "https://www.kugou.com",
+      "updateUrl": "https://api.github.com/repos/shub39/echo-kugou-extension/releases/latest"
+    },
+    {
+      "id": "lastfm",
+      "type": "tracker",
+      "name": "Lastfm",
+      "subtitle": "Sync the music you play on Echo with Lastfm",
+      "iconUrl": "https://i.imgur.com/ArKIJYv.png",
+      "url": "https://www.last.fm",
+      "updateUrl": "https://api.github.com/repos/rebelonion/echo-lastfm/releases/latest"
+    },
+    {
+      "id": "listenbrainz_ext",
+      "type": "tracker",
+      "name": "ListenBrainz",
+      "subtitle": "ListenBrainz tracker for Echo Music Player",
+      "iconUrl": "https://raw.githubusercontent.com/metabrainz/metabrainz-logos/master/logos/ListenBrainz/PNG/ListenBrainz_logo_no_text.png",
+      "url": "https://github.com/Gheovgos/listenbrainz-tracker-extension",
+      "updateUrl": "https://api.github.com/repos/Gheovgos/listenbrainz-tracker-extension/releases/latest"
+    },
+    {
+      "id": "lrclib_lyrics",
+      "type": "lyrics",
+      "name": "Lrclib",
+      "subtitle": "View lyrics with Lrclib on Echo",
+      "iconUrl": "https://lrclib.net/assets/lrclib-370c57eb.png",
+      "url": "https://lrclib.net",
+      "updateUrl": "https://api.github.com/repos/shub39/echo-lrclib-extension/releases/latest"
+    },
+    {
+      "id": "lyricstranslator",
+      "type": "lyrics",
+      "name": "Lyrics Translator",
+      "subtitle": "Translate lyrics with Lyrics Translator on Echo",
+      "iconUrl": "https://i.imgur.com/Lv07pqy.png",
+      "url": "https://github.com/rebelonion/echo-lyrics-translator",
+      "updateUrl": "https://api.github.com/repos/rebelonion/echo-lyrics-translator/releases/latest"
+    },
+    {
+      "id": "opensubsonic",
+      "type": "music",
+      "name": "OpenSubsonic",
+      "subtitle": "Play music from your OpenSubsonic server on Echo",
+      "iconUrl": "https://avatars.githubusercontent.com/u/125784570",
+      "url": "https://opensubsonic.netlify.app",
+      "updateUrl": "https://api.github.com/repos/ArjixWasTaken/echo-opensubsonic-extension/releases/latest"
+    },
+    {
+      "id": "radio_browser",
+      "type": "music",
+      "name": "Radio Browser",
+      "subtitle": "Play radio from Radio Browser on Echo",
+      "iconUrl": "https://icons.duckduckgo.com/ip3/www.radio-browser.info.ico",
+      "url": "https://www.radio-browser.info",
+      "updateUrl": "https://api.github.com/repos/m-tki/echo-radiobrowser-extension/releases/latest"
+    },
+    {
+      "id": "saavn_music",
+      "type": "music",
+      "name": "Saavn",
+      "subtitle": "Play music from Saavn on Echo",
+      "iconUrl": "https://files.catbox.moe/7ix5d3.png",
+      "url": "https://www.jiosaavn.com",
+      "updateUrl": "https://api.github.com/repos/Abhishek890/Echo-Saavn-Extension/releases/latest"
+    },
+    {
+      "id": "soundcloud",
+      "type": "music",
+      "name": "SoundCloud",
+      "subtitle": "Play music from SoundCloud on Echo",
+      "iconUrl": "https://a-v2.sndcdn.com/assets/images/sc-icons/favicon-2cadd14bdb.ico",
+      "url": "https://soundcloud.com",
+      "updateUrl": "https://api.github.com/repos/TheWinner02/soundcloud-echo-extension/releases/latest"
+    },
+    {
+      "id": "spotify",
+      "type": "music",
+      "name": "Spotify",
+      "subtitle": "Play music from Spotify on Echo",
+      "iconUrl": "https://files.catbox.moe/212opw.png",
+      "url": "https://www.spotify.com",
+      "updateUrl": "https://api.github.com/repos/itsmechinmoy/echo-spotify-extension/releases/latest"
+    },
+    {
+      "id": "torrentio",
+      "type": "music",
+      "name": "Torrentio",
+      "subtitle": "Stream Anime, Movies, and TV Series via Torrentio torrents and Debrid providers.",
+      "iconUrl": "https://torrentio.strem.fun/images/logo_v1.png",
+      "url": "https://torrentio.strem.fun",
+      "updateUrl": "https://api.github.com/repos/itsmechinmoy/echo-torrentio/releases/latest"
+    },
+    {
+      "id": "tunein",
+      "type": "music",
+      "name": "TuneIn",
+      "subtitle": "Play radio from Tunein on Echo",
+      "iconUrl": "https://cms.tunein.com/wp-content/uploads/2021/11/AppTile_TuneIn.png",
+      "url": "https://tunein.com",
+      "updateUrl": "https://api.github.com/repos/m-tki/echo-tunein-extension/releases/latest"
+    },
+    {
+      "id": "Youtube_music",
+      "type": "music",
+      "name": "Youtube Music",
+      "subtitle": "Play music from Youtube on Echo",
+      "iconUrl": "https://music.youtube.com/img/favicon_144.png",
+      "url": "https://music.youtube.com",
+      "updateUrl": "https://api.github.com/repos/Abhishek890/Eco-Youtube_Music/releases/latest"
+    }
+  ]
+}

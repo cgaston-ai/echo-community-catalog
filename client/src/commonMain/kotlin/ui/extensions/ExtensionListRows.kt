@@ -245,7 +245,11 @@ internal fun AvailableExtensionRow(
             )
         },
         title = extension.name,
-        subtitle = "v${extension.version} · ${extension.repositoryName}",
+        subtitle = if (extension.updateUrl != null) {
+            "${extension.description} · Community catalog"
+        } else {
+            "v${extension.version} · ${extension.repositoryName}"
+        },
         titleBadges = {
             if (showAdultBadge && extension.adultContent == EchoAdultContent.Yes) {
                 AdultExtensionBadge()

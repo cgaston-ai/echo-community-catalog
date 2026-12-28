@@ -850,9 +850,7 @@ class ExtensionComponent(
             extensionOrder.clear()
             extensionOrder.addAll(savedOrder)
         }
-        state.cachedStoreExtensions?.let { cachedItems ->
-            installManager.setCachedStoreExtensionsLocked(cachedItems)
-        }
+        installManager.setCachedStoreExtensionsLocked(state.cachedStoreExtensions.orEmpty())
         state.webViewProfiles?.let { savedProfiles ->
             extensionWebViewProfiles.clear()
             extensionWebViewProfiles.putAll(savedProfiles)

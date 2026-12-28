@@ -17,7 +17,6 @@ import dev.brahmkshatriya.echo.host.sha256Hex
 import dev.brahmkshatriya.echo.host.toExtensionCandidate
 import dev.brahmkshatriya.echo.manifest.EchoManifest
 import dev.brahmkshatriya.echo.manifest.EchoPackageFormat
-import dev.brahmkshatriya.echo.models.Capability
 import dev.brahmkshatriya.echo.runCatchingNonCancellation
 import dev.brahmkshatriya.kmpstorage.KmpStorageArea
 import dev.brahmkshatriya.webview.WebViewProfile
@@ -42,6 +41,7 @@ internal class ExtensionInstallAndUpdateManager(
     private val packageScanner: ExtensionPackageScanner,
 ) {
     private var storeAvailableList: List<AvailableExtension> = emptyList()
+    private var communityAvailableList: List<AvailableExtension>? = null
     private val updateCheckLock = Mutex()
 
     var savedStores by mutableStateOf<List<SavedExtensionStore>>(emptyList())
@@ -88,7 +88,9 @@ internal class ExtensionInstallAndUpdateManager(
     }
 
     suspend fun publishAvailableExtensionsLocked() {
-        val merged = storeAvailableList.distinctBy { it.id }
+        val community = communityAvailableList ?: CommunityExtensionCatalog.load()
+            .also { communityAvailableList = it }
+        val merged = (storeAvailableList + community).distinctBy { it.id }
         withContext(component.uiDispatcher) { availableExtensions = merged }
     }
 
@@ -494,26 +496,34 @@ internal class ExtensionInstallAndUpdateManager(
                 )
             }
             try {
-                val candidate = EchoResolvedExtensionCandidate(
-                    id = extension.id,
-                    packageId = extension.packageId,
-                    name = extension.name,
-                    description = extension.description,
-                    version = extension.version,
-                    versionCode = extension.versionCode,
-                    runtime = extension.runtime,
-                    iconUrl = extension.iconPath,
-                    author = extension.author,
-                    tags = extension.tags,
-                    storeUrl = extension.storeUrl,
-                    storeName = extension.repositoryName,
-                    downloadUrl = extension.downloadUrl ?: extension.sourceUrl,
-                    fileName = extension.fileName ?: "${extension.id}-${extension.version}.ewasm",
-                    expectedSha256 = extension.expectedSha256,
-                    repoOrUpdateUrl = extension.sourceUrl,
-                    adultContent = extension.adultContent,
-                )
-                installResolvedCandidates(listOf(candidate), saveStore = null)
+                val updateUrl = extension.updateUrl
+                if (updateUrl != null) {
+                    runCatchingNonCancellation {
+                        val resolved = resolveInstallSource(updateUrl).getOrThrow()
+                        installResolvedSource(resolved) { _, _, _, _ -> }
+                    }
+                } else {
+                    val candidate = EchoResolvedExtensionCandidate(
+                        id = extension.id,
+                        packageId = extension.packageId,
+                        name = extension.name,
+                        description = extension.description,
+                        version = extension.version,
+                        versionCode = extension.versionCode,
+                        runtime = extension.runtime,
+                        iconUrl = extension.iconPath,
+                        author = extension.author,
+                        tags = extension.tags,
+                        storeUrl = extension.storeUrl,
+                        storeName = extension.repositoryName,
+                        downloadUrl = extension.downloadUrl ?: extension.sourceUrl,
+                        fileName = extension.fileName ?: "${extension.id}-${extension.version}.ewasm",
+                        expectedSha256 = extension.expectedSha256,
+                        repoOrUpdateUrl = extension.sourceUrl,
+                        adultContent = extension.adultContent,
+                    )
+                    installResolvedCandidates(listOf(candidate), saveStore = null)
+                }
             } finally {
                 withContext(NonCancellable + component.uiDispatcher) {
                     installingPackageIds -= extension.packageId
@@ -726,19 +736,6 @@ internal class ExtensionInstallAndUpdateManager(
         ).getOrThrow()
     }
 
-    private fun categoryCapabilities(category: String?): Set<Capability> = when (category?.trim()?.lowercase()) {
-        "content" -> setOf(
-            Capability.HomeFeed,
-            Capability.LibraryFeed,
-            Capability.SearchFeed,
-            Capability.TrackLoad,
-            Capability.TrackStream,
-        )
-        "tracker" -> setOf(Capability.Tracker)
-        "lyrics" -> setOf(Capability.LyricsForTrack)
-        else -> emptySet()
-    }
-
     private fun EchoResolvedExtensionCandidate.toAvailableExtension(store: EchoResolvedStore): AvailableExtension {
         val resolvedDownload = downloadUrl?.trim()?.takeIf(String::isNotEmpty)
         val resolvedSource = resolvedDownload ?: repoOrUpdateUrl?.trim()?.takeIf(String::isNotEmpty) ?: store.storeUrl
@@ -750,7 +747,7 @@ internal class ExtensionInstallAndUpdateManager(
             version = version,
             versionCode = versionCode ?: 0,
             runtime = runtime,
-            capabilities = categoryCapabilities(category),
+            capabilities = extensionCapabilitiesForCategory(category),
             author = author,
             repositoryName = store.name,
             sourceUrl = resolvedSource,

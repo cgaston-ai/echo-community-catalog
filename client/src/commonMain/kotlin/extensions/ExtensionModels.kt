@@ -240,6 +240,20 @@ fun Set<Capability>.hasTrackerCapabilities(): Boolean =
 fun Set<Capability>.hasPlayerCapabilities(): Boolean =
     Capability.PlayerEngine in this || Capability.PlayerUiOverlay in this
 
+internal fun extensionCapabilitiesForCategory(category: String?): Set<Capability> =
+    when (category?.trim()?.lowercase()) {
+        "content", "music" -> setOf(
+            Capability.HomeFeed,
+            Capability.LibraryFeed,
+            Capability.SearchFeed,
+            Capability.TrackLoad,
+            Capability.TrackStream,
+        )
+        "tracker" -> setOf(Capability.Tracker)
+        "lyrics" -> setOf(Capability.LyricsForTrack)
+        else -> emptySet()
+    }
+
 fun ManagedExtension.roleLabel(): String = when {
     hasContentCapabilities -> "Music"
     Capability.PlayerEngine in capabilities -> "Player"
@@ -272,6 +286,7 @@ data class AvailableExtension(
     val expectedSha256: String? = null,
     val fileName: String? = null,
     val adultContent: EchoAdultContent = EchoAdultContent.No,
+    val updateUrl: String? = null,
 )
 
 /**
