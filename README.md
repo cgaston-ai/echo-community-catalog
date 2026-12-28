@@ -3,8 +3,10 @@ you have stumbled upon the compose version of echo
 
 ## Description
 
-This repository expands on Echo's work-in-progress multiplatform version, built with Compose
-Multiplatform and organized into Android, desktop, web, and iOS app modules.
+This repository expands on the work-in-progress Compose Multiplatform version of Echo, originating
+in [brahmkshatriya/echo](https://github.com/brahmkshatriya/echo). The upstream contributors created
+the original app, shared architecture, and platform support; this project preserves that history
+and builds on their work.
 
 ## Project structure
 - `client`: shared Echo logic, Compose UI, resources, and platform-specific implementations.
