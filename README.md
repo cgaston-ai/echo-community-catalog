@@ -48,6 +48,25 @@ The runtime-loader executable and staged resources are written to
 The desktop app currently declares only Kotlin/Native's `mingwX64` Windows target. This repository
 does not produce a 32-bit Windows executable.
 
+Windows CI packages are signed with Microsoft Artifact Signing before upload. To enable signing,
+create an Artifact Signing **Public Trust** certificate profile and configure GitHub Actions:
+
+- Add repository secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID` for an
+  Entra app registration configured for GitHub Actions OIDC.
+- Grant that app registration the **Artifact Signing Certificate Profile Signer** role on the
+  certificate profile.
+- Add repository variables `ARTIFACT_SIGNING_ENDPOINT` (the account's regional endpoint),
+  `ARTIFACT_SIGNING_ACCOUNT_NAME`, and `ARTIFACT_SIGNING_CERTIFICATE_PROFILE`.
+- Add federated credentials for `repo:cgaston-ai/echo-community-catalog:ref:refs/heads/community-catalog`
+  and `repo:cgaston-ai/echo-community-catalog:ref:refs/heads/compose` so both Windows workflows can
+  sign.
+
+Both the Windows release and nightly workflows sign the packaged `.exe` and `.dll` files, then
+replace those files in the ZIP before publishing it. Signing requires a trusted public certificate; a self-signed
+certificate does not satisfy Smart App Control. See Microsoft's
+[Artifact Signing quickstart](https://learn.microsoft.com/azure/artifact-signing/quickstart) and
+[GitHub Actions integration](https://learn.microsoft.com/azure/artifact-signing/how-to-signing-integrations).
+
 ### Android
 
 Install the Android SDK platform matching `compileSdk` in `gradle/libs.versions.toml`, then run:
