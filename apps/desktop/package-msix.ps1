@@ -100,7 +100,7 @@ xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
 IgnorableNamespaces="uap uap10 rescap">
   <Identity Name="$escapedName" Publisher="$escapedPublisher" Version="$manifestVersion" ProcessorArchitecture="x64" />
   <Properties>
-    <DisplayName>Echo</DisplayName>
+    <DisplayName>Echo Music Reborn</DisplayName>
     <PublisherDisplayName>$escapedPublisherDisplayName</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -115,8 +115,8 @@ IgnorableNamespaces="uap uap10 rescap">
                  Executable="echo.exe"
                  uap10:RuntimeBehavior="packagedClassicApp"
                  uap10:TrustLevel="mediumIL">
-      <uap:VisualElements DisplayName="Echo"
-                          Description="Music, but better"
+      <uap:VisualElements DisplayName="Echo Music Reborn"
+                          Description="Discover, organize, and enjoy music."
                           BackgroundColor="transparent"
                           Square150x150Logo="Assets\Square150x150Logo.png"
                           Square44x44Logo="Assets\Square44x44Logo.png" />
