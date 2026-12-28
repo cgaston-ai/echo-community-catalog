@@ -35,9 +35,6 @@ jobs:
 
   windows-x64:
     runs-on: windows-2025
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
@@ -47,62 +44,37 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Build Windows x64 release
         run: .\gradlew.bat :apps:desktop:packageWindowsX64ReleaseZip
-      - name: Expand Windows release package
+      - name: Build Microsoft Store MSIX
+        if: ${{ vars.STORE_PACKAGE_IDENTITY_NAME != '' && vars.STORE_PUBLISHER != '' && vars.STORE_PUBLISHER_DISPLAY_NAME != '' }}
         shell: pwsh
+        env:
+          STORE_PACKAGE_IDENTITY_NAME: ${{ vars.STORE_PACKAGE_IDENTITY_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_PUBLISHER_DISPLAY_NAME: ${{ vars.STORE_PUBLISHER_DISPLAY_NAME }}
         run: |
           $package = Get-ChildItem 'apps/desktop/build/distributions/*-windows-x86_64.zip' -File | Select-Object -First 1
           if (-not $package) { throw 'Windows x64 release ZIP was not produced.' }
-          $stage = Join-Path $env:RUNNER_TEMP 'echo-windows-x64'
-          Expand-Archive -LiteralPath $package.FullName -DestinationPath $stage -Force
-          "ECHO_PACKAGE_PATH=$($package.FullName)" >> $env:GITHUB_ENV
-          "ECHO_PACKAGE_STAGE=$stage" >> $env:GITHUB_ENV
-      - name: Sign in to Azure
-        uses: azure/login@v3
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-      - name: Sign Windows binaries
-        uses: azure/artifact-signing-action@v2
-        with:
-          endpoint: ${{ vars.ARTIFACT_SIGNING_ENDPOINT }}
-          signing-account-name: ${{ vars.ARTIFACT_SIGNING_ACCOUNT_NAME }}
-          certificate-profile-name: ${{ vars.ARTIFACT_SIGNING_CERTIFICATE_PROFILE }}
-          files-folder: ${{ runner.temp }}\echo-windows-x64
-          files-folder-filter: exe,dll
-          file-digest: SHA256
-          timestamp-rfc3161: http://timestamp.acs.microsoft.com
-          timestamp-digest: SHA256
-      - name: Update signed binaries in Windows release ZIP
-        shell: pwsh
-        run: |
-          Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $archive = [System.IO.Compression.ZipFile]::Open(
-            $env:ECHO_PACKAGE_PATH,
-            [System.IO.Compression.ZipArchiveMode]::Update
-          )
-          try {
-            $binaries = Get-ChildItem -LiteralPath $env:ECHO_PACKAGE_STAGE -Recurse -File |
-              Where-Object { $_.Extension -in '.exe', '.dll' }
-            if (-not ($binaries | Where-Object { $_.Name -eq 'echo.exe' })) {
-              throw 'Signed Echo executable was not found in the staged release.'
-            }
-            foreach ($file in $binaries) {
-              $relative = $file.FullName.Substring($env:ECHO_PACKAGE_STAGE.Length).TrimStart([char[]]@('\', '/')).Replace('\', '/')
-              $entry = $archive.GetEntry($relative)
-              if (-not $entry) { throw "Release ZIP entry is missing: $relative" }
-              $entry.Delete()
-              $entry = $archive.CreateEntry($relative, [System.IO.Compression.CompressionLevel]::Optimal)
-              $input = [System.IO.File]::OpenRead($file.FullName)
-              $output = $entry.Open()
-              try { $input.CopyTo($output) } finally { $output.Dispose(); $input.Dispose() }
-            }
-          } finally {
-            $archive.Dispose()
-          }
+          $version = ((Get-Content gradle.properties | Where-Object { $_ -match '^VERSION=' } | Select-Object -First 1) -split '=', 2)[1]
+          if (-not $version) { throw 'VERSION was not found in gradle.properties.' }
+          $output = "apps/desktop/build/distributions/Echo-$version-windows-x86_64.msix"
+          .\apps\desktop\package-msix.ps1 `
+            -SourceZip $package.FullName `
+            -IdentityName $env:STORE_PACKAGE_IDENTITY_NAME `
+            -Publisher $env:STORE_PUBLISHER `
+            -PublisherDisplayName $env:STORE_PUBLISHER_DISPLAY_NAME `
+            -PackageVersion $version `
+            -OutputPath $output
       - uses: actions/upload-artifact@v4
         with:
           name: echo-windows-x64
           path: apps/desktop/build/distributions/*-windows-x86_64.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload Microsoft Store MSIX
+        if: ${{ vars.STORE_PACKAGE_IDENTITY_NAME != '' && vars.STORE_PUBLISHER != '' && vars.STORE_PUBLISHER_DISPLAY_NAME != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: echo-windows-x64-msix
+          path: apps/desktop/build/distributions/*.msix
           if-no-files-found: error
           retention-days: 14
