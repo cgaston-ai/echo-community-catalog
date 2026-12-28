@@ -65,6 +65,9 @@ With those variables set, both Windows workflows upload an `echo-windows-x64-msi
 MSIX step is skipped until the identity values are configured. The Store will sign the package
 during submission; the unsigned CI artifact is not intended for direct installation.
 
+Store listing copy and basic artwork assets are preserved in `docs/store-listing.md`
+and `docs/store-assets/`.
+
 To build an MSIX locally, install the Windows SDK (which provides `MakeAppx.exe`), build the release
 ZIP, then run the packager with the identity values from Partner Center:
 
