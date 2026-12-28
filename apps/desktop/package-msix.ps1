@@ -95,8 +95,9 @@ try {
 <?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
          xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-         IgnorableNamespaces="uap rescap">
+IgnorableNamespaces="uap uap10 rescap">
   <Identity Name="$escapedName" Publisher="$escapedPublisher" Version="$manifestVersion" ProcessorArchitecture="x64" />
   <Properties>
     <DisplayName>Echo</DisplayName>
@@ -110,7 +111,10 @@ try {
     <Resource Language="en-us" />
   </Resources>
   <Applications>
-    <Application Id="Echo" Executable="echo.exe" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="Echo"
+                 Executable="echo.exe"
+                 uap10:RuntimeBehavior="packagedClassicApp"
+                 uap10:TrustLevel="mediumIL">
       <uap:VisualElements DisplayName="Echo"
                           Description="Music, but better"
                           BackgroundColor="transparent"
