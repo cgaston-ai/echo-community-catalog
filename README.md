@@ -48,6 +48,46 @@ The runtime-loader executable and staged resources are written to
 The desktop app currently declares only Kotlin/Native's `mingwX64` Windows target. This repository
 does not produce a 32-bit Windows executable.
 
+#### Microsoft Store MSIX
+
+The Windows workflows can also build an unsigned `.msix` package for Microsoft Store submission.
+The Store signs the submitted package, so this path does not require a paid signing certificate.
+The existing ZIP remains a separate, unsigned download and may be blocked by Smart App Control.
+
+After creating a Microsoft Store developer account and reserving the app name, add these repository
+variables using the package identity shown in Partner Center:
+
+- `STORE_PACKAGE_IDENTITY_NAME`
+- `STORE_PUBLISHER`
+- `STORE_PUBLISHER_DISPLAY_NAME`
+
+With those variables set, both Windows workflows upload an `echo-windows-x64-msix` artifact. The
+MSIX step is skipped until the identity values are configured. The Store will sign the package
+during submission; the unsigned CI artifact is not intended for direct installation.
+
+Store listing copy and basic artwork assets are preserved in `docs/store-listing.md`
+and `docs/store-assets/`.
+
+To build an MSIX locally, install the Windows SDK (which provides `MakeAppx.exe`), build the release
+ZIP, then run the packager with the identity values from Partner Center:
+
+```powershell
+winget install --id Microsoft.WindowsSDK.10.0.26100 --exact
+.\gradlew.bat :apps:desktop:packageWindowsX64ReleaseZip
+.\apps\desktop\package-msix.ps1 `
+  -SourceZip (Get-ChildItem apps/desktop/build/distributions/*-windows-x86_64.zip | Select-Object -First 1).FullName `
+  -IdentityName "<Store package identity>" `
+  -Publisher "<Store publisher>" `
+  -PublisherDisplayName "<Store publisher display name>" `
+  -PackageVersion "0.1.0" `
+  -OutputPath "apps/desktop/build/distributions/Echo-windows-x86_64.msix"
+```
+
+Microsoft's new individual developer onboarding has no registration fee, but requires identity
+verification. Store certification also reviews the app's functionality and extension flow. See
+[open a Microsoft Store developer account](https://learn.microsoft.com/windows/apps/publish/partner-center/open-a-developer-account)
+and [MSIX signing options](https://learn.microsoft.com/windows/msix/package/signing-package-overview).
+
 ### Android
 
 Install the Android SDK platform matching `compileSdk` in `gradle/libs.versions.toml`, then run:

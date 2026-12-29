@@ -44,9 +44,37 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Build Windows x64 release
         run: .\gradlew.bat :apps:desktop:packageWindowsX64ReleaseZip
+      - name: Build Microsoft Store MSIX
+        if: ${{ vars.STORE_PACKAGE_IDENTITY_NAME != '' && vars.STORE_PUBLISHER != '' && vars.STORE_PUBLISHER_DISPLAY_NAME != '' }}
+        shell: pwsh
+        env:
+          STORE_PACKAGE_IDENTITY_NAME: ${{ vars.STORE_PACKAGE_IDENTITY_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_PUBLISHER_DISPLAY_NAME: ${{ vars.STORE_PUBLISHER_DISPLAY_NAME }}
+        run: |
+          $package = Get-ChildItem 'apps/desktop/build/distributions/*-windows-x86_64.zip' -File | Select-Object -First 1
+          if (-not $package) { throw 'Windows x64 release ZIP was not produced.' }
+          $version = ((Get-Content gradle.properties | Where-Object { $_ -match '^VERSION=' } | Select-Object -First 1) -split '=', 2)[1]
+          if (-not $version) { throw 'VERSION was not found in gradle.properties.' }
+          $output = "apps/desktop/build/distributions/Echo-$version-windows-x86_64.msix"
+          .\apps\desktop\package-msix.ps1 `
+            -SourceZip $package.FullName `
+            -IdentityName $env:STORE_PACKAGE_IDENTITY_NAME `
+            -Publisher $env:STORE_PUBLISHER `
+            -PublisherDisplayName $env:STORE_PUBLISHER_DISPLAY_NAME `
+            -PackageVersion $version `
+            -OutputPath $output
       - uses: actions/upload-artifact@v4
         with:
           name: echo-windows-x64
           path: apps/desktop/build/distributions/*-windows-x86_64.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload Microsoft Store MSIX
+        if: ${{ vars.STORE_PACKAGE_IDENTITY_NAME != '' && vars.STORE_PUBLISHER != '' && vars.STORE_PUBLISHER_DISPLAY_NAME != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: echo-windows-x64-msix
+          path: apps/desktop/build/distributions/*.msix
           if-no-files-found: error
           retention-days: 14
